@@ -10,6 +10,7 @@ const { connectToDatabase, closeAllConnections } = require('./config/database');
 // Import route modules
 const drcaptabRoutes = require('./drcaptab/routes');
 const jindalhcRoutes = require('./jindalhc/routes');
+const helperInfoRoutes = require('./helperInfo/routes');
 
 const app = express();
 const PORT = process.env.PORT || 51000;
@@ -31,6 +32,8 @@ const initializeDatabases = async () => {
     
     // Connect to jindalhc database
     await connectToDatabase('jindalhc');
+
+    await connectToDatabase('helperInfo');
     
     console.log('All database connections established successfully');
   } catch (error) {
@@ -57,7 +60,7 @@ app.get('/', (req, res) => {
 // Module-specific routes
 app.use('/api/drcaptab', drcaptabRoutes);
 app.use('/api/jindalhc', jindalhcRoutes);
-
+app.use('/api/helperInfo', helperInfoRoutes);
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
@@ -75,7 +78,8 @@ app.use('*', (req, res) => {
     availableRoutes: {
       main: '/',
       drcaptab: '/api/drcaptab',
-      jindalhc: '/api/jindalhc'
+      jindalhc: '/api/jindalhc',
+      helperInfo: '/api/helperInfo'
     },
     timestamp: new Date().toISOString()
   });
@@ -106,6 +110,7 @@ const startServer = async () => {
       console.log(`📊 API Documentation: http://localhost:${PORT}`);
       console.log(`🏥 Dr. Captab Life API: http://localhost:${PORT}/api/drcaptab`);
       console.log(`🏥 Jindal Healthcare API: http://localhost:${PORT}/api/jindalhc`);
+      console.log(`🏥 Helper Info API: http://localhost:${PORT}/api/helperInfo`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);

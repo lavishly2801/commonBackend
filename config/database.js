@@ -15,6 +15,13 @@ const databaseConfigs = {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     }
+  },
+  helperInfo: {
+    uri: process.env.HELPERINFO_MONGODB_URI || 'mongodb+srv://username:password@cluster.mongodb.net/helperinfo?retryWrites=true&w=majority',
+    options: {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    }
   }
 };
 
